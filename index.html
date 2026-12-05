@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ethics Puzzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, curious, made by an engineer; white space and one warm accent
+   IDEA: a jigsaw table; every joint is a value; ethics is the glue that seals it
+   PICTURE: the puzzle board itself, with original drawings of Guatemala
+   COLOUR and TYPE: white, deep navy #13294b, orange glue #f26b1d; Sora + Inter
+   LAYOUT: header band, tab row, one working board per level, circuit finale */
+:root{color-scheme:light;--bg:#f6f8fb;--ink:#10203a;--muted:#5b6b82;--line:#e3e8f0;--paper:#ffffff;--navy:#13294b;--navy2:#13294b;
+--orange:#f26b1d;--orange-soft:#fff1e8;--crack:#b33a3a;--crack-soft:#fbecec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,62px)}h2{font-size:clamp(24px,2.6vw,36px)}h3{font-size:18px}
+a{color:var(--navy2)}
+.wrap{max-width:1800px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+.credit{font-size:13px;color:#c9d6ee;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.credit i,.fline i{font-style:normal;color:#f26b1d}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;border:1px solid transparent}
+nav.tabs a .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--paper);font-size:12px;color:var(--ink)}
+nav.tabs a .n.ok{background:var(--orange);color:#fff}
+nav.tabs a .n.cr{background:var(--crack-soft);color:var(--crack)}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--line);background:var(--paper)}
+nav.tabs a:focus-visible,button:focus-visible,label.btn:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+main{padding-bottom:120px}
+.band{padding:clamp(24px,4vw,56px) 0}
+.lede{font-size:clamp(16px,1.25vw,19px);color:var(--muted);max-width:64ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero canvas{width:100%;display:block}
+.eyebrow{font-size:14px;color:var(--orange);font-weight:600;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.step{padding:16px;border-radius:14px;background:var(--paper)}
+.step b{display:block;font-family:Sora,Inter,system-ui,sans-serif;margin-bottom:4px}
+.step p{margin:0;font-size:15px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:20px}
+.card{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card canvas{display:block;width:100%;aspect-ratio:5/3}
+.card .t{padding:12px 14px 14px}
+.card .t small{color:var(--muted);display:block;font-size:13px}
+.card .t b{font-family:Sora,Inter,system-ui,sans-serif;font-size:16px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--muted);margin-top:6px}
+.tag.ok{background:var(--orange-soft);color:var(--orange)}
+.tag.cr{background:var(--crack-soft);color:var(--crack)}
+.lvhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:18px}
+.lvhead .meta{font-size:15px;color:var(--muted)}
+.scenario{background:var(--paper);border-radius:14px;padding:14px 16px;font-size:15px}
+.scenario b{font-family:Sora,Inter,system-ui,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.meters{display:flex;gap:16px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.meters b{color:var(--ink);font-variant-numeric:tabular-nums}
+.glue{color:var(--orange)!important}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+button.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.stage{position:relative;width:100%;user-select:none;-webkit-user-select:none}
+.board{position:absolute;left:0;top:0;border-radius:6px;background:var(--paper);outline:1px dashed var(--line);overflow:hidden}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.board.ghost canvas{opacity:.22}
+.need{position:absolute;z-index:4;display:grid;place-items:center;pointer-events:none;text-align:center;line-height:1.2;color:var(--orange);font-weight:600}
+.need span{max-width:96%;border:1.5px dashed var(--orange);border-radius:8px;padding:3px 5px;background:var(--bg)}
+.trayline{position:absolute;border-radius:12px;background:var(--paper);font-size:12px;color:var(--muted);padding:6px 10px}
+.piece{position:absolute;left:0;top:0;touch-action:none;cursor:grab;will-change:transform;transform-origin:0 0}
+.piece canvas{display:block;width:100%;height:100%}
+.piece.loose{filter:drop-shadow(0 2px 3px rgba(16,32,58,.28))}
+.piece.drag{cursor:grabbing;filter:drop-shadow(0 8px 12px rgba(16,32,58,.35));z-index:999!important}
+.piece.locked{cursor:default}
+.piece.aside{opacity:.28;pointer-events:none}
+.chip{position:absolute;display:grid;place-items:center;pointer-events:none;padding:2px}
+.chip span{background:rgba(255,255,255,.94);color:#13294b;font-size:11px;line-height:1.15;font-weight:600;border-radius:6px;padding:3px 5px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.locked .chip{display:none}
+.done{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--line)}
+.done.ok{background:var(--orange-soft);border-color:var(--orange)}
+.done.cr{background:var(--crack-soft);border-color:var(--crack)}
+.done p{margin:6px 0 0}
+#sheet{visibility:hidden;position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));z-index:50;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 12px 32px rgba(16,32,58,.25);transition:transform .35s ease}
+#sheet.show{visibility:visible;transform:translate(-50%,0)}
+#sheet .k{font-size:13px;font-weight:600}
+#sheet.glue .k{color:var(--orange)}#sheet.crack .k{color:var(--crack)}#sheet.info .k{color:var(--navy2)}
+#sheet h3{margin:4px 0 6px}
+#sheet p{margin:0 0 12px;font-size:15px}
+#sheet .x{position:absolute;right:8px;top:8px;border:0;min-height:40px;width:40px;justify-content:center;padding:0;background:transparent;font-size:22px;color:var(--muted)}
+.circuit{background:var(--paper);border-radius:16px;padding:12px}
+.circuit svg{width:100%;max-width:1100px;margin:0 auto;height:auto;display:block}
+.vals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.val{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.val b{display:block;font-family:Sora,Inter,system-ui,sans-serif;font-size:14px}
+.val small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:14px 0 16px;font-size:13px;color:var(--muted)}.fwrap{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}.fleft{flex:1 1 520px}footer p{margin:4px 0 0;max-width:80ch}.fline{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:500;color:var(--ink)}.aiuse{position:relative;flex:0 0 auto}.aiuse summary{list-style:none;cursor:pointer}.aitool{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:600;color:var(--navy);text-decoration:underline dotted;text-underline-offset:3px}.aitool:hover{border-color:var(--navy)}.aitool .chev{font-size:10px;transition:transform .2s}.aiuse[open] .chev{transform:rotate(180deg)}.aiuse summary::-webkit-details-marker{display:none}.aibox{position:absolute;right:0;bottom:calc(100% + 10px);width:min(380px,88vw);text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(19,41,75,.18);z-index:30}.aibox p{margin:0 0 8px}.aibox a{color:var(--navy);font-weight:600}@media(max-width:640px){.aibox{left:0;right:auto}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){.current{animation:flow .8s linear infinite}.popped{animation:pop .35s ease}}
+@media(max-width:900px){.hero,.lvhead{grid-template-columns:minmax(0,1fr)}.vals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.credit{width:100%}.bar{flex-direction:column;align-items:stretch}.btns button,.btns .btn{flex:1 1 auto;justify-content:center}}
+.scenario,.board,.trayline,.step,.card,.val,.circuit,.done,#sheet{--bg:#111c30;--ink:#e8eef8;--muted:#9fb0c8;--line:#26365a;--paper:#1a2740;--navy2:#9db8e8;--orange-soft:#3a2214;--crack:#f0a0a0;--crack-soft:#3a1818;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.done.ok{background:var(--orange-soft);border-color:var(--orange)}.done.cr{background:var(--crack-soft);border-color:var(--crack)}
+.done button.primary,#sheet button.primary{background:#2c4f8a;border-color:#2c4f8a}
+nav.tabs a[aria-current=page]{background:#fff}
+.place{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);font-size:15px;line-height:1.55;margin:0 0 6px}.place .pin{flex:none;margin-top:2px}.place b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 3h8a3 3 0 1 1 4 0h8v8a3 3 0 1 0 0 4v8h-8a3 3 0 1 0-4 0H3v-8a3 3 0 1 1 0-4z" fill="none" stroke="#f26b1d" stroke-width="2"/></svg>The Ethics Puzzle</a>
+  <div class="credit"><span>Alejandro Garcia</span><i>|</i><span>HASS 100 Nature and Human Values</span><i>|</i><span>Section A01</span><i>|</i><span>Prof. Anna Angeli</span><i>|</i><span>Fall 2026</span></div>
+</div></header>
+<nav class="tabs" aria-label="Levels"><div class="wrap" id="tabs"></div></nav>
+<main id="view"></main>
+<footer><div class="wrap fwrap">
+ <div class="fleft">
+  <div class="fline"><span>Alejandro Garcia</span><i>|</i><span>Colorado School of Mines</span><i>|</i><span>HASS 100 Nature and Human Values, Section A01</span><i>|</i><span>Professor Anna Angeli</span><i>|</i><span>Fall 2026</span></div>
+  <p>All scenes are original illustrations of places in Guatemala. Visitors may also upload their own photograph in any level.</p>
+ </div>
+ <details class="aiuse"><summary class="aitool" title="Click to see how this tool was used"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7.2" y="7" width="1.6" height="5" fill="currentColor"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/></svg>Tool used: Claude Code<span class="chev">▾</span></summary>
+  <div class="aibox"><p><b>AI use.</b> Claude Code was used as a development tool to accelerate the programming syntax of this website, including the drag-and-drop engine and the scene illustrations. The concept of the ethics puzzle, the selection of readings and ethical ideas for each level, and the final review of all content were developed by Alejandro Garcia.</p>
+  </div>
+ </details>
+</div></footer>
+<div id="sheet" role="dialog" aria-live="polite"><button class="x" aria-label="Close" id="sheetX">×</button><div class="k" id="sk"></div><h3 id="sh"></h3><p id="sp"></p><div class="btns" id="sb"></div></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DPR=Math.min(window.devicePixelRatio||1,2);
+function poly(g,pts,fill){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill()}
+function lin(g,y0,y1,stops){const gr=g.createLinearGradient(0,y0,0,y1);stops.forEach(([o,c])=>gr.addColorStop(o,c));return gr}
+function circ(g,x,y,r,fill){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill()}
+
+/* ---------- scenes (original drawings) ---------- */
+const SCENES={
+fuego(g,W,H){const R=rng(11);
+ g.fillStyle=lin(g,0,H,[[0,'#16234a'],[.45,'#5b3a6b'],[.68,'#e0663d'],[.8,'#f7b267']]);g.fillRect(0,0,W,H);
+ for(let i=0;i<55;i++)circ(g,R()*W,R()*H*.38,R()*1.4+.4,'rgba(255,255,255,'+(.4+R()*.5)+')');
+ circ(g,W*.16,H*.14,W*.035,'#fdf3d8');circ(g,W*.175,H*.13,W*.03,'#2a2f5a');
+ poly(g,[[-W*.05,H*.9],[W*.33,H*.2],[W*.72,H*.9]],'#2a2d4c');poly(g,[[W*.33,H*.2],[W*.72,H*.9],[W*.45,H*.9]],'#353a5e');
+ poly(g,[[W*.38,H*.92],[W*.67,H*.3],[W*1.02,H*.92]],'#3b2f47');poly(g,[[W*.67,H*.3],[W*1.02,H*.92],[W*.8,H*.92]],'#4a3a55');
+ const cr=g.createRadialGradient(W*.67,H*.3,2,W*.67,H*.3,W*.12);cr.addColorStop(0,'rgba(255,150,40,.9)');cr.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=cr;g.fillRect(0,0,W,H);
+ g.lineCap='round';for(let i=0;i<5;i++){g.strokeStyle=i%2?'#ffb347':'#ff6a13';g.lineWidth=W*(.006+R()*.006);g.beginPath();g.moveTo(W*.67,H*.31);const ex=W*(.6+R()*.16);g.quadraticCurveTo(W*(.64+R()*.06),H*.45,ex,H*(.5+R()*.12));g.stroke()}
+ for(let i=0;i<16;i++){const t=i/15;circ(g,W*(.67+t*.3),H*(.29-t*.24+Math.sin(i)*.01),W*(.02+t*.045),'rgba('+(110-i*3)+','+(100-i*3)+','+(110-i*2)+','+(.85-t*.45)+')')}
+ g.fillStyle='#1d4a37';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=W/40)g.lineTo(x,H*.8+Math.sin(x/W*7)*H*.03);g.lineTo(W,H);g.fill();
+ g.fillStyle='#123526';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=W/40)g.lineTo(x,H*.88+Math.sin(x/W*11+1)*H*.025);g.lineTo(W,H);g.fill();
+ for(let i=0;i<26;i++){const x=R()*W,y=H*(.84+R()*.12),h=H*(.06+R()*.06);poly(g,[[x,y-h],[x-h*.35,y],[x+h*.35,y]],'#0c271b')}
+ for(let i=0;i<30;i++)circ(g,R()*W,H*(.86+R()*.12),1.3,'#ffd166')},
+atitlan(g,W,H){const R=rng(22);
+ g.fillStyle=lin(g,0,H*.6,[[0,'#7cc6ee'],[1,'#e9f7ff']]);g.fillRect(0,0,W,H);
+ circ(g,W*.84,H*.15,W*.055,'#ffd166');
+ g.fillStyle='rgba(255,255,255,.9)';[[.2,.12],[.5,.08],[.62,.18]].forEach(([x,y])=>{g.beginPath();g.ellipse(W*x,H*y,W*.08,H*.03,0,0,7);g.ellipse(W*x+W*.04,H*y-H*.02,W*.05,H*.03,0,0,7);g.fill()});
+ poly(g,[[W*.42,H*.6],[W*.74,H*.2],[W*1.05,H*.6]],'#7d8fc4');
+ poly(g,[[W*.36,H*.6],[W*.6,H*.28],[W*.86,H*.6]],'#5d70ab');poly(g,[[W*.6,H*.28],[W*.86,H*.6],[W*.7,H*.6]],'#6b7fba');
+ poly(g,[[-W*.08,H*.6],[W*.18,H*.24],[W*.46,H*.6]],'#4a5c96');poly(g,[[W*.18,H*.24],[W*.46,H*.6],[W*.3,H*.6]],'#586ba6');
+ g.fillStyle='#3e7f4f';g.fillRect(0,H*.57,W,H*.035);
+ g.fillStyle=lin(g,H*.6,H*.84,[[0,'#2f86bf'],[1,'#1a5c8f']]);g.fillRect(0,H*.6,W,H*.24);
+ g.globalAlpha=.16;poly(g,[[-W*.08,H*.6],[W*.18,H*.82],[W*.46,H*.6]],'#ffffff');poly(g,[[W*.36,H*.6],[W*.6,H*.8],[W*.86,H*.6]],'#ffffff');g.globalAlpha=1;
+ g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;for(let i=0;i<46;i++){const x=R()*W,y=H*(.62+R()*.2),l=W*(.02+R()*.04);g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y);g.stroke()}
+ const bx=W*.42,by=H*.71;poly(g,[[bx,by],[bx+W*.13,by],[bx+W*.11,by+H*.035],[bx+W*.015,by+H*.035]],'#f4f1ea');g.fillStyle='#d62828';g.fillRect(bx+W*.015,by+H*.022,W*.098,H*.01);g.fillStyle='#13294b';g.fillRect(bx+W*.04,by-H*.03,W*.05,H*.03);
+ g.fillStyle='#4f9a52';g.beginPath();g.moveTo(0,H);g.lineTo(0,H*.84);for(let x=0;x<=W;x+=W/30)g.lineTo(x,H*.83+Math.sin(x/W*9)*H*.012);g.lineTo(W,H);g.fill();
+ const cols=['#e76f51','#f4a261','#2a9d8f','#e9c46a','#d62828','#6a4c93','#ffffff'];
+ for(let i=0;i<9;i++){const x=W*(.03+i*.11+R()*.02),w=W*(.06+R()*.03),h=H*(.06+R()*.04),y=H*.88;g.fillStyle=cols[i%cols.length];g.fillRect(x,y-h,w,h);poly(g,[[x-w*.1,y-h],[x+w/2,y-h-H*.035],[x+w*1.1,y-h]],'#8c3b1e');g.fillStyle='#13294b';g.fillRect(x+w*.4,y-h*.5,w*.22,h*.5)}
+ for(let i=0;i<18;i++)circ(g,R()*W,H*(.92+R()*.08),W*(.015+R()*.02),R()<.5?'#2d6a4f':'#40916c')},
+chichi(g,W,H){const R=rng(33);
+ g.fillStyle=lin(g,0,H*.6,[[0,'#9fd8f3'],[1,'#f0f9ff']]);g.fillRect(0,0,W,H);
+ g.fillStyle='#8fb996';g.beginPath();g.moveTo(0,H*.55);for(let x=0;x<=W;x+=W/20)g.lineTo(x,H*.48+Math.sin(x/W*6)*H*.04);g.lineTo(W,H*.6);g.lineTo(0,H*.6);g.fill();
+ for(let i=0;i<9;i++){const w=W*(.44-i*.025),y=H*(.78-i*.022);g.fillStyle=i%2?'#cfc7b5':'#e2dccd';g.fillRect(W*.5-w/2,y,w,H*.024)}
+ const fx=W*.34,fw=W*.32,fy=H*.22,fh=H*.38;g.fillStyle='#f8f4ea';g.fillRect(fx,fy,fw,fh);
+ g.beginPath();g.moveTo(fx,fy);g.quadraticCurveTo(W*.5,fy-H*.14,fx+fw,fy);g.fill();
+ g.strokeStyle='#d9cfba';g.lineWidth=2;g.strokeRect(fx+W*.02,fy+H*.02,fw-W*.04,fh-H*.02);
+ g.fillStyle='#4a3726';g.beginPath();g.moveTo(W*.47,fy+fh);g.lineTo(W*.47,fy+fh*.62);g.arc(W*.5,fy+fh*.62,W*.03,Math.PI,0);g.lineTo(W*.53,fy+fh);g.fill();
+ [[.4,.32],[.6,.32],[.5,.27]].forEach(([x,y])=>{g.fillStyle='#4a3726';g.fillRect(W*x-W*.015,H*y,W*.03,H*.05)});
+ g.fillStyle='#4a3726';g.fillRect(W*.495,fy-H*.17,W*.01,H*.06);g.fillRect(W*.48,fy-H*.15,W*.04,H*.012);
+ for(let i=0;i<12;i++){const t=i/11;circ(g,W*(.42+Math.sin(i*1.7)*.03+t*.05),H*(.74-t*.3),W*(.012+t*.03),'rgba(190,190,190,'+(.7-t*.5)+')')}
+ for(let i=0;i<40;i++)circ(g,W*(.3+R()*.4),H*(.6+R()*.18),2.2,R()<.6?'#f77f00':'#ffffff');
+ const pal=[['#d62828','#ffffff'],['#f77f00','#fcbf49'],['#2a9d8f','#e9f5f3'],['#003049','#fcbf49'],['#6a4c93','#ffffff'],['#e63946','#fcbf49']];
+ for(let i=0;i<6;i++){const x=W*(i/6)-W*.01,w=W/6+W*.02,y=H*.8,[a,b]=pal[i];
+  for(let s=0;s<6;s++){g.fillStyle=s%2?b:a;g.beginPath();g.moveTo(x+w*s/6,y);g.lineTo(x+w*(s+1)/6,y);g.lineTo(x+w*(s+1)/6+W*.01,y+H*.06);g.lineTo(x+w*s/6+W*.01,y+H*.06);g.fill()}
+  g.fillStyle='#7a4a2a';g.fillRect(x+w*.08,y+H*.06,W*.008,H*.14);g.fillRect(x+w*.86,y+H*.06,W*.008,H*.14);
+  g.fillStyle='#a0673d';g.fillRect(x+w*.05,y+H*.14,w*.9,H*.03);
+  const fr=['#f77f00','#d62828','#80b918','#fcbf49','#9d4edd'];for(let k=0;k<7;k++)circ(g,x+w*(.15+k*.11),y+H*(.125+R()*.01),W*.012,fr[(i+k)%5])}
+ g.fillStyle='#6b4f3a';g.fillRect(0,H*.97,W,H*.03)},
+tikal(g,W,H){const R=rng(44);
+ g.fillStyle=lin(g,0,H*.7,[[0,'#ffcf99'],[.6,'#ffe8c7'],[1,'#fdf6e9']]);g.fillRect(0,0,W,H);
+ circ(g,W*.22,H*.3,W*.06,'#fff3d6');
+ const temple=(cx,base,bw,top,n,c1,c2,comb)=>{for(let i=0;i<n;i++){const t=i/n,w=bw*(1-t*.62),y=base-(base-top)*(i+1)/n,h=(base-top)/n;g.fillStyle=c1;g.fillRect(cx-w/2,y,w,h+1);g.fillStyle=c2;g.fillRect(cx-w/2,y,w*.18,h+1);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(cx-w/2,y+h-2,w,2)}
+  g.fillStyle='rgba(60,40,30,.35)';g.fillRect(cx-bw*.07,top,bw*.14,base-top);
+  const rw=bw*.3;g.fillStyle=c1;g.fillRect(cx-rw/2,top-H*.08,rw,H*.08);g.fillStyle='#3a2d22';g.fillRect(cx-rw*.12,top-H*.055,rw*.24,H*.055);
+  g.fillStyle=c2;g.fillRect(cx-rw*.4,top-H*.08-comb,rw*.8,comb);g.fillStyle='rgba(0,0,0,.15)';for(let k=0;k<3;k++)g.fillRect(cx-rw*.3+k*rw*.22,top-H*.08-comb*.8,rw*.12,comb*.5)};
+ temple(W*.22,H*.82,W*.24,H*.48,6,'#b7ab96','#cfc5b2',H*.05);
+ g.fillStyle='rgba(255,255,255,.55)';g.fillRect(0,H*.6,W,H*.06);
+ temple(W*.62,H*.86,W*.4,H*.3,9,'#9a8b74','#b5a78f',H*.09);
+ const gr=['#1b4332','#2d6a4f','#40916c','#52b788','#245c40'];
+ for(let i=0;i<140;i++){const x=R()*W,y=H*(.72+R()*.3);circ(g,x,y,W*(.025+R()*.035),gr[Math.floor(R()*5)])}
+ g.strokeStyle='#3a2d22';g.lineWidth=1.6;for(let i=0;i<5;i++){const x=W*(.35+R()*.5),y=H*(.1+R()*.15),s=W*.012;g.beginPath();g.moveTo(x-s,y);g.quadraticCurveTo(x-s/2,y-s*.6,x,y);g.quadraticCurveTo(x+s/2,y-s*.6,x+s,y);g.stroke()}},
+antigua(g,W,H){const R=rng(66);
+ g.fillStyle=lin(g,0,H*.6,[[0,'#6fb7e6'],[1,'#d8eefb']]);g.fillRect(0,0,W,H);
+ poly(g,[[W*.05,H*.66],[W*.5,H*.08],[W*.95,H*.66]],'#4d7a68');poly(g,[[W*.5,H*.08],[W*.95,H*.66],[W*.62,H*.66]],'#5f8f79');
+ poly(g,[[W*.44,H*.16],[W*.5,H*.08],[W*.56,H*.16],[W*.53,H*.15],[W*.5,H*.18],[W*.47,H*.15]],'#e9f1ee');
+ g.fillStyle='rgba(255,255,255,.85)';[[.28,.3],[.72,.24]].forEach(([x,y])=>{g.beginPath();g.ellipse(W*x,H*y,W*.09,H*.025,0,0,7);g.fill()});
+ const hc=['#e9b44c','#d9663b','#5b8fb9','#f2e3c6','#b5473a','#7fb07a'];
+ for(let i=0;i<3;i++){const x=i*W*.1,w=W*.1,h=H*(.32+i*.0),y=H*.97-h;g.fillStyle=hc[i];g.fillRect(x,y,w+1,h);g.fillStyle='#8c3b1e';g.fillRect(x,y-H*.025,w+1,H*.025);g.fillStyle='#2b2b2b';g.fillRect(x+w*.3,y+h*.25,w*.35,h*.25);g.fillStyle='#fff';g.fillRect(x+w*.3,y+h*.25,w*.35,h*.03)}
+ for(let i=0;i<3;i++){const x=W*.7+i*W*.1,w=W*.1,h=H*.32,y=H*.97-h;g.fillStyle=hc[i+3];g.fillRect(x,y,w+1,h);g.fillStyle='#8c3b1e';g.fillRect(x,y-H*.025,w+1,H*.025);g.fillStyle='#2b2b2b';g.fillRect(x+w*.3,y+h*.25,w*.35,h*.25)}
+ const ax=W*.3,aw=W*.4,ay=H*.42,ah=H*.24;g.fillStyle='#f2c14e';g.fillRect(ax,ay,aw,ah);
+ g.fillStyle='#c98f2a';g.fillRect(ax,ay+ah-H*.012,aw,H*.012);
+ g.fillStyle='#d8eefb';g.beginPath();g.moveTo(W*.42,ay+ah);g.lineTo(W*.42,ay+ah*.55);g.arc(W*.5,ay+ah*.55,W*.08,Math.PI,0);g.lineTo(W*.58,ay+ah);g.fill();
+ g.fillStyle='#f2c14e';g.fillRect(W*.455,ay-H*.1,W*.09,H*.1);poly(g,[[W*.445,ay-H*.1],[W*.5,ay-H*.15],[W*.555,ay-H*.1]],'#b5473a');
+ circ(g,W*.5,ay-H*.05,W*.025,'#ffffff');g.strokeStyle='#333';g.lineWidth=1.5;g.beginPath();g.moveTo(W*.5,ay-H*.05);g.lineTo(W*.5,ay-H*.068);g.moveTo(W*.5,ay-H*.05);g.lineTo(W*.512,ay-H*.05);g.stroke();
+ for(let i=0;i<6;i++){g.fillStyle='#fbe3a0';g.fillRect(ax+W*.02+i*W*.065,ay+H*.03,W*.025,H*.035)}
+ g.fillStyle='#a49c90';g.beginPath();g.moveTo(W*.3,H*.97);g.lineTo(W*.7,H*.97);g.lineTo(W*.58,ay+ah);g.lineTo(W*.42,ay+ah);g.fill();
+ g.fillStyle='#8b8378';g.fillRect(0,H*.97,W,H*.03);
+ for(let i=0;i<120;i++){const t=R(),y=ay+ah+t*(H*.97-ay-ah),half=W*(.08+t*.12),x=W*.5+(R()*2-1)*half;circ(g,x,y,1+t*2.2,'rgba(70,64,56,.55)')}
+ for(let i=0;i<5;i++){const x=W*(.36+R()*.28),y=H*(.8+R()*.12),h=H*.07;g.fillStyle=['#c1121f','#003049','#f77f00','#2a9d8f','#6a4c93'][i];g.fillRect(x-W*.008,y-h,W*.016,h*.6);circ(g,x,y-h-W*.008,W*.009,'#7a4a2a')}},
+quetzal(g,W,H){const R=rng(55);
+ const cols=['#c1121f','#003049','#f77f00','#2a9d8f','#6a4c93','#fcbf49','#d62828','#1d3557'];const bh=H/9;
+ for(let b=0;b<9;b++){const y=b*bh,c=cols[b%8],k=cols[(b+3)%8];g.fillStyle=c;g.fillRect(0,y,W,bh);g.fillStyle=k;
+  const s=bh*.8,type=b%3;for(let x=-s;x<W+s;x+=s){if(type===0){poly(g,[[x,y+bh/2],[x+s/2,y+bh*.15],[x+s,y+bh/2],[x+s/2,y+bh*.85]],k);poly(g,[[x+s*.3,y+bh/2],[x+s/2,y+bh*.35],[x+s*.7,y+bh/2],[x+s/2,y+bh*.65]],c)}else if(type===1){g.beginPath();g.moveTo(x,y+bh*.75);g.lineTo(x+s/2,y+bh*.25);g.lineTo(x+s,y+bh*.75);g.strokeStyle=k;g.lineWidth=bh*.16;g.stroke()}else{circ(g,x+s/2,y+bh/2,bh*.16,k);g.fillRect(x,y+bh*.08,s*.5,bh*.08);g.fillRect(x+s*.5,y+bh*.84,s*.5,bh*.08)}}}
+ const cx=W*.5,cy=H*.5,r=Math.min(W,H)*.44;circ(g,cx,cy,r+8,'#fcbf49');circ(g,cx,cy,r,'#fff7e6');
+ g.strokeStyle='#d62828';g.setLineDash([6,6]);g.lineWidth=3;g.beginPath();g.arc(cx,cy,r-8,0,7);g.stroke();g.setLineDash([]);
+ g.strokeStyle='#6b4423';g.lineWidth=r*.07;g.lineCap='round';g.beginPath();g.moveTo(cx-r*.8,cy+r*.1);g.lineTo(cx+r*.75,cy-r*.05);g.stroke();
+ for(let i=0;i<5;i++){g.save();g.translate(cx-r*.6+i*r*.33,cy+r*.06-i*.03*r);g.rotate(i%2?.6:-.5);g.fillStyle=i%2?'#52b788':'#2d6a4f';g.beginPath();g.ellipse(0,-r*.08,r*.05,r*.11,0,0,7);g.fill();g.restore()}
+ g.lineCap='round';[['#0f7a4a',r*.11,.05],['#1f9e5a',r*.08,.13],['#3cc47c',r*.05,-.05]].forEach(([c,w,o])=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(cx-r*.05,cy+r*.15);g.bezierCurveTo(cx-r*(.02-o),cy+r*.5,cx+r*(.15+o),cy+r*.7,cx+r*(.05+o*2),cy+r*.95);g.stroke()});
+ g.fillStyle='#0f7a4a';g.beginPath();g.ellipse(cx-r*.08,cy-r*.12,r*.17,r*.26,.25,0,7);g.fill();
+ g.fillStyle='#d62828';g.beginPath();g.ellipse(cx-r*.12,cy-r*.02,r*.1,r*.15,.25,0,7);g.fill();
+ g.fillStyle='#16a065';g.beginPath();g.ellipse(cx-r*.02,cy-r*.1,r*.1,r*.22,.45,0,7);g.fill();
+ circ(g,cx-r*.17,cy-r*.38,r*.12,'#1f9e5a');
+ g.fillStyle='#1f9e5a';g.beginPath();g.moveTo(cx-r*.26,cy-r*.44);g.quadraticCurveTo(cx-r*.17,cy-r*.62,cx-r*.06,cy-r*.44);g.fill();
+ poly(g,[[cx-r*.28,cy-r*.38],[cx-r*.38,cy-r*.34],[cx-r*.27,cy-r*.32]],'#fcbf49');
+ circ(g,cx-r*.21,cy-r*.4,r*.03,'#111');circ(g,cx-r*.215,cy-r*.405,r*.01,'#fff')}
+};
+
+/* ---------- content ---------- */
+const LV=[
+{id:'theories',fact:'Antigua was the colonial capital of Guatemala until the 1773 earthquakes forced the capital to move, and today it is a UNESCO World Heritage Site. Its famous yellow arch was built in 1694 so the nuns of Santa Catalina could cross the street without being seen.',why:'I chose a city shaped by earthquakes because it is the perfect setting to ask whether an engineer should sign a safety report.',short:'Antigua',src:'Big Three + Confucius',place:'Arch of Santa Catalina, Antigua Guatemala',theory:'Four ways to think: utilitarianism, deontology, virtue and Confucian ethics',value:'Theories',scene:'antigua',
+ reading:'Dan Miller, Sandy Woodson and Joe Horan, “Engineers and Ethics” (NHV Student Guide, ch. 2), and the Confucian Ethics lecture',
+ scenario:'After an earthquake, you inspect an old colonial school in Antigua. One test shows a wall could fail. Your firm’s biggest client asks you to leave that test out of the report so the school can open Monday, and offers a bonus.',
+ dec:[{cell:[0,1],need:'utilitarian',good:['Weigh everyone’s happiness','Utilitarianism (Bentham, Mill) judges actions by their results: Mill’s Greatest Happiness Principle. It is demanding: I must weigh my happiness and my client’s equally with the happiness of everyone affected, which here means hundreds of students and families (Miller et al. 18-19).'],crack:['Best for my firm','It looks like counting consequences, but it only counts your side. Utilitarianism says the happiness of all people involved counts equally, so the public outweighs one company’s bonus (Miller et al. 19).']},
+  {cell:[0,4],need:'deontology',good:['Report every test','Kant: ask what rule you would follow and whether everyone could follow it. “It’s OK to lie by omission” defeats itself, because if everyone lies, reports lose their meaning. So I have an absolute duty not to alter the report (Miller et al. 20-21).'],crack:['Omit the bad test','It fits if the wall holds. But Kant says consequences don’t decide: lying by omission can’t be universalized, and it treats the students only as a means to the client’s goal (Miller et al. 20-21).']},
+  {cell:[1,2],need:'virtue',good:['Be brave and honest','Virtue ethics (Aristotle) asks what kind of person acts rightly. Courage is the mean between fearing any risk and taking foolish risks; practical wisdom (phronesis) finds it. A moral exemplar would speak up (Miller et al. 22-23).'],crack:['Stay quiet, play safe','It avoids conflict, but it falls into a vice: fearing any risk is a failure of courage. Virtue grows by habit, and every silent choice trains the wrong character (Miller et al. 22-23).']},
+  {cell:[2,0],need:'Confucian',good:['Care for all families','Confucian ethics starts from our roles and relationships: care with distinctions, beginning with family and growing outward, learned through observation, reflection and practice. The goal is to become a junzi, an exemplary person whose role serves the community.'],crack:['Only my client matters','It looks like loyalty to a relationship. But Confucian care has distinctions, not limits: an engineer’s role connects them to every family who trusts the building.']},
+  {cell:[2,3],need:'engineering code',good:['All lenses: fix it','Engineering codes already mix the theories: NSPE Canon 1 (public safety first) is utilitarian, Canons 3 and 5 (truth, no deception) are deontological, and Canon 6 (honorable conduct) is virtue ethics (Miller et al. 14). When every lens agrees, act.'],crack:['Pick the one that pays','It fits a clever argument: choose whichever theory supports what you already wanted. That is rationalization, not ethics. For engineers, the chapter says moral relativism is not an option (Miller et al. 16).']}]},
+{id:'level-1',fact:'Fuego Volcano is one of the most active volcanoes in Central America. I still remember its 2018 eruption, when I was in high school, and how its pyroclastic flows buried entire communities on its slopes.',why:'When an early warning can protect a whole community, the engineer who designs it carries a real responsibility, just as Katz argues.',short:'Fuego',src:'Katz',place:'Fuego Volcano',theory:'Responsibility',value:'Responsibility',scene:'fuego',
+ reading:'Eric Katz, “Ethical Coda: The Nazi Engineers and Technological Ethics in Hell” (NHV Student Guide, ch. 4, pp. 96-112)',
+ scenario:'You are designing an early-warning sensor network for the villages below Fuego Volcano. Your manager worries that alarms will scare away tourists.',
+ dec:[{cell:[0,0],need:'purpose',good:['Ask what it’s for','Katz describes engineers who improved crematorium ovens and gas vans as if they were ordinary technical problems. They never asked what the machines were for. Asking about purpose is part of engineering, not an extra.'],crack:['Just meet the spec','It fits: the spec is met. But Katz’s engineers also met their specs perfectly. A brilliant answer to an evil or careless question is still a moral failure.']},
+  {cell:[0,3],need:'honest language',good:['Say “people at risk”','Katz shows how technical memos called human victims “the load” or “pieces.” Neutral words created distance from the human reality. Honest language keeps the people in view.'],crack:['Say “minor event”','It fits a calm press release. But softening the words is the same move Katz warns about: language that hides who is affected makes harm easier to accept.']},
+  {cell:[1,1],need:'beyond efficiency',good:['Efficient AND good','For Katz, the engineers treated efficiency as the highest value. Efficiency is a tool. It cannot tell you whether the goal is worth reaching.'],crack:['Efficiency is enough','It fits an engineer’s pride: faster, cheaper, cleaner. But Katz shows that efficiency in service of the wrong end only makes the harm more efficient.']},
+  {cell:[1,4],need:'accountability',good:['Own my part','In Katz’s cases, work was split among many firms and offices, so each person felt like one small gear. Shared work still means personal responsibility for your piece.'],crack:['Just one small part','It fits the org chart. But “I only designed one component” is exactly the distance Katz says let ordinary engineers take part in atrocity.']},
+  {cell:[2,2],need:'moral courage',good:['Speak up','When an order conflicts with public safety, the engineer’s duty is to raise it, even at a personal cost. Katz asks us to imagine what we would do in their place.'],crack:['Follow orders','It fits the chain of command. But “I was told to” is the defense Katz rejects: authority does not remove an engineer’s judgment.']}]},
+{id:'level-2',fact:'Lake Atitlan sits inside an ancient volcanic caldera surrounded by three volcanoes, and many people consider it one of the most beautiful lakes in the world. In 2009, a large algae bloom showed how fragile its waters are.',why:'For the towns around it, the lake is part of daily life, which makes it a clear example of the land community Leopold describes.',short:'Atitlan',src:'Leopold',place:'Lake Atitlan',theory:'The land ethic',value:'Land ethic',scene:'atitlan',
+ reading:'Aldo Leopold, “The Land Ethic” (NHV Student Guide, ch. 4, pp. 88-95)',
+ scenario:'You are building solar water-quality buoys to detect algae blooms on Lake Atitlan, a lake shared by Tz’utujil and Kaqchikel towns.',
+ dec:[{cell:[0,2],need:'community',good:['Lake = community','Leopold enlarges the boundaries of the community to include soils, waters, plants and animals, together called “the land.” The lake is a member of the community.'],crack:['Lake = resource','It fits an anthropocentric view: the lake matters only for what it gives people. Leopold says this misses the land community we belong to.']},
+  {cell:[1,0],need:'moral standing',good:['Has its own value','Leopold opens with Odysseus, who hanged slave girls because they were property, not people. Ethics has grown before; he argues it should grow again to include the land.'],crack:['Just property','It fits the law: someone owns the shore. But Leopold points out that land is still treated like Odysseus’s slaves, with privileges but no obligations.']},
+  {cell:[1,3],need:'humility',good:['Plain member','The land ethic changes our role from conqueror of the land community to a plain member and citizen of it, with respect for fellow members.'],crack:['Conqueror','It fits a heroic idea of engineering: we master nature. Leopold warns that conquerors eventually defeat themselves because they don’t understand the system.']},
+  {cell:[2,1],need:'non-economic value',good:['Protect all species','Most members of the land community, like songbirds and wildflowers, have no economic value. A conservation system based only on economics leaves them out.'],crack:['Only what pays','It fits a cost-benefit sheet. Leopold says ethics based only on economic self-interest is lopsided and leaves out the parts that hold the system together.']},
+  {cell:[2,4],need:'integrity & stability',good:['Solar, recyclable','Leopold’s test: an action is right when it tends to preserve the integrity, stability, and beauty of the biotic community. Clean parts protect the water you measure.'],crack:['Cheap batteries','It fits the budget. But dead batteries leaking into the lake damage the same community the buoys were built to protect.']}]},
+{id:'level-3',fact:'Chichicastenango has one of the largest traditional markets in Central America, open every Thursday and Sunday. The Church of Santo Tomas, built around 1540, is where the oldest known copy of the Popol Vuh, the sacred Maya book, was found.',why:'Hundreds of vendors share the same streets and resources, a living example of a commons that only works when everyone follows shared rules.',short:'Chichicastenango',src:'Hardin',place:'Market of Chichicastenango',theory:'Tragedy of the commons',value:'Commons',scene:'chichi',
+ reading:'Garrett Hardin, “The Tragedy of the Commons” (Science, 1968)',
+ scenario:'Two hundred market vendors share one small solar microgrid. Everyone wants to plug in one more appliance.',
+ dec:[{cell:[0,1],need:'shared cost',good:['Count the shared cost','Hardin’s herdsman gets the full gain of one more animal, but the cost of overgrazing is shared by everyone. Seeing the shared cost is the first step out of the trap.'],crack:['+1 for me','It fits each vendor’s rational logic, exactly like the herdsman. When everyone does it, Hardin says, freedom in a commons brings ruin to all.']},
+  {cell:[0,4],need:'values',good:['Change habits too','Hardin calls this a “no technical solution” problem: like tic-tac-toe, you can’t win with technique alone. People’s values have to change too.'],crack:['Tech fix alone','It fits an engineer’s instinct: just add a bigger battery. But demand grows to fill it, and the tragedy comes back.']},
+  {cell:[1,2],need:'enforcement',good:['Same rule for all','Hardin argues appeals to conscience are self-eliminating: people who ignore them gain, and people who listen lose. A rule for everyone protects the careful vendor.'],crack:['Trust conscience','It fits a hopeful view of people. But in Hardin’s logic, conscience alone rewards whoever cheats.']},
+  {cell:[2,0],need:'consent',good:['Rules we agree on','Hardin’s answer is “mutual coercion, mutually agreed upon”: the people affected agree to limits, like taxes or parking meters. He admits it may feel unjust, but it is better than total ruin.'],crack:['No rules at all','It fits a love of freedom. But Hardin argues a commons with no limits destroys the very freedom people wanted to protect.']},
+  {cell:[2,3],need:'pollution',good:['Polluter pays','Pollution is the commons in reverse: instead of taking something out, we put something in. If dumping is free, everyone dumps. Making the polluter pay fixes the math.'],crack:['Dump it, it’s free','It fits a tight budget: throw dead batteries in the river. Hardin shows that when discharge costs less than cleanup, the shared river pays the price.']}]},
+{id:'level-4',fact:'Tikal was one of the most powerful cities of the ancient Maya world, and Temple I, about 47 meters tall, still rises above the rainforest today.',why:'A city built on power and hierarchy is a good place to think about how a society distributes opportunities, which is the core question of justice.',short:'Tikal',src:'Rawls & Nozick',place:'Tikal',theory:'Justice: Rawls and Nozick',value:'Justice',scene:'tikal',
+ reading:'Sandy Woodson, “Ethics and Justice” lecture (John Rawls, Robert Nozick, Michael Sandel)',
+ scenario:'A company asks you to help build an AI tool that screens resumes for engineering jobs.',
+ dec:[{cell:[0,0],need:'veil of ignorance',good:['Rules for any seat','Rawls asks us to choose rules behind a “veil of ignorance,” not knowing if we would be the applicant, the recruiter, rich or poor. Fair rules are ones you would accept from any seat.'],crack:['Rules for my seat','It fits the company’s interest. But rules written from one seat only protect whoever holds the pen.']},
+  {cell:[0,3],need:'fair start',good:['Comparable chances','Rawls’s fair equality of opportunity: people with similar talent and effort should have comparable chances, whatever their zip code or school.'],crack:['Same test only','It fits Nozick’s view of fairness as identical treatment. It respects what people earn, but it ignores that people are not dealt the same cards.']},
+  {cell:[1,1],need:'least advantaged',good:['Help least advantaged','Rawls’s difference principle: inequalities are only just if they benefit the least advantaged. A hiring tool should not make it harder for those already behind.'],crack:['Maximize the average','It fits a utilitarian goal: best results on average. But a high average can hide a group that the tool always filters out.']},
+  {cell:[1,4],need:'limits of the market',good:['Market + safeguards','Nozick defends liberty, private property and a minimal state that protects people’s rights. Even a minimal state must protect people from being harmed or deceived.'],crack:['Let market decide','It fits Nozick’s libertarian idea that free exchange is just. But applicants can’t choose freely when they can’t even see the tool judging them.']},
+  {cell:[2,2],need:'humility about merit',good:['Luck matters too','Sandel argues that success depends partly on luck, such as where we are born or being in the right place at the right time. Seeing this makes us more humble and fair to those who did not get in.'],crack:['Pure merit','It fits a proud story: I earned everything myself. Sandel warns that this belief makes winners arrogant and losers feel they deserve to lose.']}]},
+{id:'level-5',fact:"The resplendent quetzal is Guatemala's national bird and even gives its name to our currency. The huipil is a traditional hand-woven Maya blouse, and its patterns identify the community and history of the woman who wears it.",why:"Like a huipil, every technology carries the values of the people who design it, which is Sandler's main argument.",short:'Quetzal',src:'Sandler',place:'Quetzal and huipil',theory:'Value-sensitive design',value:'Design',scene:'quetzal',
+ reading:'Ronald Sandler, “Value-Sensitive Design and Nanotechnology” (NHV Student Guide, ch. 4)',
+ scenario:'You are designing a smart home energy meter, an IoT device that lives inside people’s homes.',
+ dec:[{cell:[0,2],need:'not neutral',good:['Value-laden','Sandler says technologies are “not just tools”: they shape our world and mediate our relationships, so they are not value neutral (113).'],crack:['Just a tool','It fits a comfortable story: tools are neutral, only users are good or bad. Sandler shows every design already carries values.']},
+  {cell:[1,0],need:'full range of values',good:['Cost + nature + people','Engineering is value sensitive when the full range of economic, ecological, and social values inform design choices (117).'],crack:['Only cost matters','It fits a quarterly report. But one value alone hides the ecological and social costs the design will create.']},
+  {cell:[1,3],need:'choice',good:['Weigh what we skip','“There is no engineering without design, and there is no design without choice.” Choosing a project means choosing values and giving up other options (117-122).'],crack:['Ignore trade-offs','It fits a fast start. But every project has opportunity costs; ignoring them is still a choice.']},
+  {cell:[2,1],need:'timing',good:['Values from day 1','The Collingridge dilemma: early on, a technology is easy to change but its effects are unclear; later, the effects are clear but change is hard. Value-sensitive design is proactive (123).'],crack:['Fix after launch','It fits a deadline. But once millions of meters are installed, the design is locked in.']},
+  {cell:[2,4],need:'privacy',good:['Only what’s needed','Sandler warns that good intentions are not enough: technologies have unintended byproducts, like privacy loss from tracking tags (126-127). Collect only what the meter needs.'],crack:['Collect everything','It fits a data-hungry business model. But energy data can show when people sleep, eat, or are away, which is a harm nobody intended.']}]}
+];
+const COLS=5,ROWS=3,NP=COLS*ROWS;
+let prog={};try{prog=JSON.parse(localStorage.getItem('ethicsPuzzle')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ethicsPuzzle',JSON.stringify(prog))}catch(e){}};
+const photos={};
+
+/* ---------- jigsaw geometry ---------- */
+const SEG=[[.4,.02,.38,.08,.35,.12],[.31,.18,.4,.24,.5,.24],[.6,.24,.69,.18,.65,.12],[.62,.08,.6,.02,.64,0]];
+function edge(p,x0,y0,x1,y1,s,S){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;
+ const P=(u,v)=>[x0+u*dx+v*s*S*nx,y0+u*dy+v*s*S*ny];
+ if(!s){p.lineTo(x1,y1);return}p.lineTo(...P(.36,0));
+ SEG.forEach(q=>{const a=P(q[0],q[1]),b=P(q[2],q[3]),c=P(q[4],q[5]);p.bezierCurveTo(a[0],a[1],b[0],b[1],c[0],c[1])});p.lineTo(x1,y1)}
+function piecePath(E,r,c,pw,ph,S,ox,oy){const p=new Path2D();p.moveTo(ox,oy);
+ edge(p,ox,oy,ox+pw,oy,r?-E.h[r][c]:0,S);edge(p,ox+pw,oy,ox+pw,oy+ph,c<COLS-1?E.v[r][c+1]:0,S);
+ edge(p,ox+pw,oy+ph,ox,oy+ph,r<ROWS-1?E.h[r+1][c]:0,S);edge(p,ox,oy+ph,ox,oy,c?-E.v[r][c]:0,S);p.closePath();return p}
+function makeEdges(R){const h=[],v=[];for(let r=0;r<ROWS;r++){h[r]=[];v[r]=[];for(let c=0;c<COLS;c++){h[r][c]=R()<.5?1:-1;v[r][c]=R()<.5?1:-1}}return{h,v}}
+function drawScene(key,W,H,cv){cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);const g=cv.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);
+ const ph=photos[key];if(ph){const s=Math.max(W/ph.width,H/ph.height);g.drawImage(ph,(W-ph.width*s)/2,(H-ph.height*s)/2,ph.width*s,ph.height*s)}else SCENES[LV.find(l=>l.scene===key)?.scene||key](g,W,H);return cv}
+
+/* ---------- sheet ---------- */
+const sheet=$('#sheet');
+function card(tone,k,h,p,acts=[]){sheet.className='show '+tone;$('#sk').textContent=k;$('#sh').textContent=h;$('#sp').textContent=p;
+ const sb=$('#sb');sb.innerHTML='';acts.forEach(a=>{const b=document.createElement('button');b.textContent=a.label;if(a.cls)b.className=a.cls;b.onclick=()=>{hide();a.fn&&a.fn()};sb.appendChild(b)})}
+const hide=()=>{sheet.className=sheet.className.replace('show','').trim()};$('#sheetX').onclick=hide;
+
+/* ---------- tabs and routing ---------- */
+function status(l){const s=prog[l.id];return !s?'':s.glued===LV.find(x=>x.id===l.id).dec.length?'ok':'cr'}
+function tabs(cur){$('#tabs').innerHTML=`<a href="#home" ${cur==='home'?'aria-current="page"':''}>Home</a>`+
+ LV.map((l,i)=>`<a href="#${l.id}" ${cur===l.id?'aria-current="page"':''}><span class="n ${status(l)}">${i+1}</span>${l.short}</a>`).join('')+
+ `<a href="#circuit" ${cur==='circuit'?'aria-current="page"':''}><span class="n">⚡</span>Ethical circuit</a>`;
+ const a=$('#tabs [aria-current]');a&&a.scrollIntoView({block:'nearest',inline:'center'})}
+let cleanup=null;
+function route(){hide();cleanup&&cleanup();cleanup=null;const h=location.hash.slice(1)||'home';const i=LV.findIndex(l=>l.id===h);
+ tabs(i>=0?h:h==='circuit'?'circuit':'home');window.scrollTo(0,0);
+ if(i>=0)level(i);else if(h==='circuit')circuit();else home()}
+window.addEventListener('hashchange',route);
+
+/* ---------- home ---------- */
+function home(){$('#view').innerHTML=`
+<section class="band"><div class="wrap hero">
+ <div><div class="eyebrow">A Nature and Human Values portfolio project</div>
+ <h1>Ethics is the glue that holds the puzzle together</h1>
+ <p class="lede">Engineering feels like a puzzle: math and science tell us if a piece <i>fits</i>. But some pieces look the same and fit the same way. Ethics is what tells us if a piece <i>belongs</i>, and only the right choice truly glues.</p>
+ <div class="btns" style="margin-top:18px"><button class="orange" id="go">Start level 1</button><button id="gc">See the circuit</button></div></div>
+ <canvas id="hero" aria-label="A jigsaw of Lake Atitlan with one piece lifted and orange glue along the seams"></canvas>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>How to play</h2>
+ <div class="steps">
+  <div class="step"><b>1 · Build</b><p>Drag pieces from the tray onto the board. Close enough, and they snap into place.</p></div>
+  <div class="step"><b>2 · Choose</b><p>Pieces with words are twins: same shape, same picture, different values. Both fit.</p></div>
+  <div class="step"><b>3 · Glue or crack</b><p>The ethical choice glues in orange. The other fits but leaves a crack and explains why.</p></div>
+ </div>
+ <h2 style="margin-top:40px">Six places, six ideas</h2>
+ <div class="cards">${LV.map((l,i)=>`<a class="card" href="#${l.id}"><canvas data-scene="${l.scene}"></canvas><div class="t"><small>Level ${i+1} · ${esc(l.place)}</small><b>${esc(l.theory)}</b><br>${prog[l.id]?`<span class="tag ${status(l)}">${prog[l.id].glued}/${l.dec.length} glued</span>`:'<span class="tag">Not started</span>'}</div></a>`).join('')}</div>
+</div></section>`;
+ $('#go').onclick=()=>location.hash='level-1';$('#gc').onclick=()=>location.hash='circuit';
+ document.querySelectorAll('canvas[data-scene]').forEach(cv=>{const W=cv.clientWidth||240;drawScene(cv.dataset.scene,W,W*.6,cv)});
+ const hc=$('#hero');const dh=()=>{if(hc.clientWidth<10)return;const W=hc.clientWidth,H=W*.66,cv=drawScene('atitlan',W,H,document.createElement('canvas'));
+  hc.width=W*DPR;hc.height=(H+24)*DPR;hc.style.height=(H+24)+'px';const g=hc.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);
+  const E=makeEdges(rng(7)),pw=W/COLS,ph=H/ROWS,S=Math.min(pw,ph);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const lift=r===1&&c===3,ox=c*pw+(lift?10:0),oy=r*ph+12+(lift?-10:0);const p=piecePath(E,r,c,pw,ph,S,ox,oy);
+   g.save();if(lift){g.shadowColor='rgba(16,32,58,.4)';g.shadowBlur=14;g.shadowOffsetY=6}g.clip(p);g.drawImage(cv,ox-c*pw,oy-r*ph,W,H);g.restore();
+   g.lineWidth=lift?1:2;g.strokeStyle=lift?'rgba(255,255,255,.8)':'#f26b1d';g.stroke(p)}};
+ dh();const ro=new ResizeObserver(()=>dh());ro.observe(hc);cleanup=()=>ro.disconnect()}
+
+/* ---------- level ---------- */
+function level(li){const L=LV[li];
+ $('#view').innerHTML=`<section class="band" style="padding-bottom:0"><div class="wrap">
+ <div class="lvhead"><div><div class="eyebrow">Level ${li+1} of ${LV.length} · ${esc(L.place)}</div><h2>${esc(L.theory)}</h2><div class="meta" style="margin-top:6px">Reading: ${esc(L.reading)}</div></div>
+ <div class="scenario"><b>Scenario.</b> ${esc(L.scenario)}</div></div>
+ <div class="place"><svg class="pin" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1C5 1 1.5 4.6 1.5 9.2 1.5 15 10 23 10 23s8.5-8 8.5-13.8C18.5 4.6 15 1 10 1z" fill="#f26b1d"/><circle cx="10" cy="9" r="3.2" fill="#fff"/></svg><div><b>About this place.</b> ${esc(L.fact)} <br><b>Why here?</b> ${esc(L.why)}</div></div>
+ <div class="bar"><div class="meters"><span>Placed <b id="mPlaced">0/15</b></span><span class="glue">Glued <b id="mGlue" class="glue">0/5</b></span><span>Cracks <b id="mCrack">0</b></span></div>
+ <div class="btns"><button id="bGhost" aria-pressed="false">Show picture</button><label class="btn" style="position:relative">Use my photo<input type="file" accept="image/*" id="fPhoto"></label><button id="bReset">Restart</button></div></div>
+ <div class="stage" id="stage"><div class="board" id="board"><canvas id="ghost"></canvas></div></div>
+ <div id="done"></div>
+ </div></section>`;
+ const stage=$('#stage'),board=$('#board');
+ let W,H,pw,ph,S,m,src,E,pieces,occ,z=10,trayTop,needs=[];
+ function build(){E=makeEdges(rng(Math.floor(Math.random()*1e9)));pieces=[];occ={};
+  const dk=L.dec.map(d=>d.cell.join(','));
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=r+','+c,di=dk.indexOf(k);
+   if(di<0)pieces.push({r,c,key:k});else{pieces.push({r,c,key:k,dec:di,kind:'good',word:L.dec[di].good[0]});pieces.push({r,c,key:k,dec:di,kind:'crack',word:L.dec[di].crack[0]})}}
+  pieces.sort(()=>Math.random()-.5);
+  stage.querySelectorAll('.piece,.trayline').forEach(e=>e.remove());needs.forEach(n=>n.remove());needs=[];$('#done').innerHTML='';
+  pieces.forEach(p=>{p.el=document.createElement('div');p.el.className='piece loose';p.cv=document.createElement('canvas');p.el.appendChild(p.cv);
+   if(p.word){const ch=document.createElement('div');ch.className='chip';ch.innerHTML=`<span>${esc(p.word)}</span>`;p.el.appendChild(ch);p.chip=ch}
+   stage.appendChild(p.el)});
+  L.dec.forEach(d=>{const n=document.createElement('div');n.className='need';n.innerHTML=`<span>needs<br>${esc(d.need)}</span>`;stage.appendChild(n);needs.push(n)});
+  const tl=document.createElement('div');tl.className='trayline';tl.textContent='Drag pieces from the tray onto the board';stage.appendChild(tl);
+  layout(true)}
+ let side=null,CW,trayX0,TK=.6,bx=0;
+ function layout(fresh){if(stage.clientWidth<10)return;CW=stage.clientWidth;const sd=CW>=880||(CW>=600&&CW>window.innerHeight*1.4);if(side!==null&&sd!==side)fresh=true;side=sd;
+  const maxByH=Math.max(300,(window.innerHeight-(side?140:170))*COLS/ROWS);W=Math.round(Math.min(side?CW*.62:CW,maxByH));bx=side?0:Math.round((CW-W)/2);board.style.left=bx+'px';H=W*ROWS/COLS;pw=W/COLS;ph=H/ROWS;S=Math.min(pw,ph);m=Math.ceil(S*.3);
+  board.style.width=W+'px';board.style.height=H+'px';src=drawScene(L.scene,W,H,document.createElement('canvas'));
+  const gc=$('#ghost');gc.width=W*DPR;gc.height=H*DPR;gc.getContext('2d').drawImage(src,0,0);
+  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
+  const loose=pieces.filter(p=>!p.locked&&!p.asideFlag),all=pieces.filter(p=>!p.locked);
+  trayX0=side?W+28:0;const trayW=side?CW-trayX0:CW;
+  TK=side?.58:.62;const tc=Math.max(3,Math.floor(trayW/(pw*TK*1.35))),cw=trayW/tc,chh=ph*TK*1.4;trayTop=side?m+26:H+m+34;
+  const rowsT=Math.ceil(all.length/tc)||1,trayH=(trayTop-(side?0:H+12))+rowsT*chh;
+  const tl=stage.querySelector('.trayline');Object.assign(tl.style,{left:trayX0+'px',width:trayW+'px',top:(side?0:H+12)+'px',height:trayH+'px'});
+  if(fresh)all.forEach((p,i)=>{p.k=TK;p.fx=(trayX0+(i%tc)*cw+(cw-pw*TK)/2+(Math.random()-.5)*cw*.12)/W;p.fy=(trayTop+Math.floor(i/tc)*chh)/W});
+  stage.style.height=(side?Math.max(H,trayH):H+12+trayH)+'px';
+  pieces.forEach(render)}
+ function render(p){const cw=pw+2*m,ch=ph+2*m;p.path=piecePath(E,p.r,p.c,pw,ph,S,m,m);
+  p.cv.width=Math.ceil(cw*DPR);p.cv.height=Math.ceil(ch*DPR);const g=p.cv.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);
+  g.save();g.clip(p.path);g.drawImage(src,m-p.c*pw,m-p.r*ph,W,H);
+  if(p.state==='crack'){g.strokeStyle='rgba(30,10,10,.85)';g.lineWidth=2.2;g.beginPath();const pts=[[.1,.15],[.35,.4],[.3,.55],[.6,.62],[.55,.8],[.9,.92]];pts.forEach(([u,v],i)=>{const x=m+u*pw,y=m+v*ph;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=.8;g.translate(1,1);g.stroke()}
+  g.restore();
+  if(p.state==='good'){g.lineWidth=3;g.strokeStyle='#f26b1d';g.stroke(p.path)}
+  else if(!p.locked){g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.85)';g.stroke(p.path)}
+  else if(p.state==='crack'){g.lineWidth=2;g.strokeStyle='#a33';g.stroke(p.path)}
+  Object.assign(p.el.style,{width:cw+'px',height:ch+'px',zIndex:p.z||(p.locked?2:5)});
+  if(p.chip)Object.assign(p.chip.style,{left:m+'px',top:m+'px',width:pw+'px',height:ph+'px'});
+  place(p)}
+ function place(p){let x,y;const k=p.locked?1:(p.k||1);if(p.locked){x=bx+p.c*pw;y=p.r*ph}else{x=p.fx*W;y=p.fy*W}p.el.style.transform=`translate(${x-m*k}px,${y-m*k}px) scale(${k})`;if(p.chip)p.chip.firstChild.style.fontSize=Math.min(12/k,pw*.19)+'px';p.x=x;p.y=y}
+ const hitCtx=document.createElement('canvas').getContext('2d');let drag=null;
+ function down(e){const rc=stage.getBoundingClientRect(),sx=e.clientX-rc.left,sy=e.clientY-rc.top;
+  const cand=pieces.filter(p=>!p.locked&&!p.asideFlag).sort((a,b)=>(b.z||5)-(a.z||5));
+  const p=cand.find(p=>{const k=p.k||1;return hitCtx.isPointInPath(p.path,(sx-(p.x-m*k))/k,(sy-(p.y-m*k))/k)});if(!p)return;const k0=p.k||1;
+  e.preventDefault();hide();p.z=++z;p.el.style.zIndex=p.z;p.el.classList.add('drag');stage.setPointerCapture(e.pointerId);drag={p,dx:(sx-p.x)/k0,dy:(sy-p.y)/k0,id:e.pointerId};p.k=1;p.fx=(sx-drag.dx)/W;p.fy=(sy-drag.dy)/W;place(p)}
+ function move(e){if(!drag||e.pointerId!==drag.id)return;const rc=stage.getBoundingClientRect();let x=e.clientX-rc.left-drag.dx,y=e.clientY-rc.top-drag.dy;
+  x=Math.max(-pw*.3,Math.min(CW-pw*.7,x));y=Math.max(-ph*.3,Math.min(stage.clientHeight-ph*.7,y));drag.p.fx=x/W;drag.p.fy=y/W;place(drag.p)}
+ function up(e){if(!drag||e.pointerId!==drag.id)return;const p=drag.p;drag=null;p.el.classList.remove('drag');
+  const tx=bx+p.c*pw,ty=p.r*ph;if(Math.hypot(p.x-tx,p.y-ty)<S*.32){const o=occ[p.key];
+   if(!o)return lock(p);else if(p.dec!==undefined&&o.dec===p.dec&&o.state==='crack'&&p.kind==='good'){unlock(o);return lock(p)}}
+  if(side?p.x>W-pw*.2:p.y>H-ph*.2){p.k=TK;place(p)}}
+ stage.addEventListener('pointerdown',down);stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+ function lock(p){p.locked=true;p.z=2;occ[p.key]=p;p.el.classList.remove('loose');p.el.classList.add('locked','popped');setTimeout(()=>p.el.classList.remove('popped'),400);
+  if(p.dec!==undefined){const d=L.dec[p.dec];p.state=p.kind;needs[p.dec].style.display='none';
+   const twin=pieces.find(q=>q!==p&&q.dec===p.dec);
+   if(p.kind==='good'){twin.asideFlag=true;twin.el.classList.add('aside');
+    card('glue',L.src+' · '+d.need,p.word,d.good[1],[{label:'Keep building',cls:'primary'}])}
+   else card('crack','It fits, but it cracks · '+L.src+' · '+d.need,p.word,d.crack[1],[{label:'Pry it out, try the twin',cls:'orange',fn:()=>{unlock(p);layout(false)}},{label:'Keep the crack'}])}
+  render(p);meters();check()}
+ function unlock(p){p.locked=false;p.state=null;delete occ[p.key];p.el.classList.remove('locked');p.el.classList.add('loose');
+  p.k=TK;p.fx=(trayX0+8)/W;p.fy=(trayTop+4)/W;p.z=++z;if(p.dec!==undefined)needs[p.dec].style.display='grid';render(p);meters();$('#done').innerHTML=''}
+ function meters(){const placed=Object.keys(occ).length,glued=pieces.filter(p=>p.state==='good').length,cr=pieces.filter(p=>p.state==='crack').length;
+  $('#mPlaced').textContent=placed+'/'+NP;$('#mGlue').textContent=glued+'/'+L.dec.length;$('#mCrack').textContent=cr;return{placed,glued,cr}}
+ function check(){const{placed,glued}=meters();if(placed<NP)return;
+  prog[L.id]={glued};save();layout(true);tabs(L.id);const ok=glued===L.dec.length,next=LV[li+1];
+  $('#done').innerHTML=`<div class="done ${ok?'ok':'cr'}"><h3>${ok?'Every joint is glued':'The picture is complete, but cracked'}</h3>
+  <p>${ok?`The ${esc(L.value.toLowerCase())} switch in the ethical circuit is now closed.`:`You glued ${glued} of ${L.dec.length} joints. The picture works, but the ${esc(L.value.toLowerCase())} switch stays open until every joint is glued.`}</p>
+  <p style="color:var(--muted)">Reflect: which twin looked most convincing, and why?</p>
+  <div class="btns" style="margin-top:12px">${next?`<button class="primary" id="bNext">Next: ${esc(next.short)}</button>`:''}<button id="bCirc">Check the circuit</button>${ok?'':'<button id="bAgain">Try again</button>'}</div></div>`;
+  $('#bNext')&&($('#bNext').onclick=()=>location.hash=next.id);$('#bCirc').onclick=()=>location.hash='circuit';$('#bAgain')&&($('#bAgain').onclick=build);
+  $('#done').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ $('#bGhost').onclick=e=>{const on=board.classList.toggle('ghost');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Hide picture':'Show picture'};
+ $('#bReset').onclick=build;
+ $('#fPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photos[L.scene]=img;layout(false)};img.src=URL.createObjectURL(f)};
+ build();let lk='';const relay=()=>{const k=stage.clientWidth+'x'+window.innerHeight;if(k!==lk){const first=!lk;lk=k;if(!first)layout(false)}};relay();const ro=new ResizeObserver(relay);ro.observe(stage);window.addEventListener('resize',relay);
+ cleanup=()=>{ro.disconnect();window.removeEventListener('resize',relay)};
+ if(!prog[L.id]&&li===0)setTimeout(()=>card('info','How it works','Words mark twin pieces','Each spot on the board names an idea from the reading. For each one there are two look-alike pieces. Both fit, but only one glues.',[{label:'Got it',cls:'primary'}]),500)}
+
+/* ---------- circuit ---------- */
+function circuit(){const closed=LV.map(l=>prog[l.id]&&prog[l.id].glued===l.dec.length),all=closed.every(Boolean),n=closed.filter(Boolean).length;
+ const xs=LV.map((_,i)=>135+i*(365/(LV.length-1)));let wire='',sw='';let prev=60;
+ xs.forEach((x,i)=>{wire+=`<line x1="${prev}" y1="60" x2="${x-26}" y2="60"/>`;prev=x+26;
+  const c=closed[i];sw+=`<circle cx="${x-26}" cy="60" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="${x+26}" cy="60" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="${x-24}" y1="60" x2="${c?x+22:x+16}" y2="${c?60:30}" stroke="${c?'#f26b1d':'var(--muted)'}" stroke-width="4" stroke-linecap="round"/>
+  <text x="${x}" y="${i%2?128:96}" text-anchor="middle" font-size="13" fill="var(--ink)" font-family="Inter">${esc(LV[i].value)}</text>
+  <text x="${x}" y="${i%2?146:114}" text-anchor="middle" font-size="12" fill="${c?'#f26b1d':'var(--muted)'}" font-family="Inter">${c?'closed':'open'}</text>`});
+ wire+=`<line x1="${prev}" y1="60" x2="590" y2="60"/><line x1="590" y1="60" x2="590" y2="118"/><line x1="590" y1="162" x2="590" y2="230"/><line x1="590" y1="230" x2="60" y2="230"/><line x1="60" y1="230" x2="60" y2="170"/><line x1="60" y1="130" x2="60" y2="60"/>`;
+ const loop='M60 60 H590 V230 H60 Z';
+ $('#view').innerHTML=`<section class="band"><div class="wrap">
+ <div class="eyebrow">Final level</div><h2>${all?'The circuit is complete':'The ethical circuit'}</h2>
+ <p class="lede">This is a series circuit. Each level you finish with every joint glued closes one switch. Current only flows, and the light only turns on, when all six values are in place. One open switch, and nothing works.</p>
+ <div class="circuit"><svg viewBox="0 0 650 260" role="img" aria-label="Series circuit with ${LV.length} switches and an LED; ${n} of ${LV.length} switches closed">
+  <g stroke="var(--ink)" stroke-width="3" fill="none">${wire}</g>${sw}
+  ${all?`<path d="${loop}" fill="none" stroke="#f26b1d" stroke-width="3" stroke-dasharray="6 8" class="current"/>`:''}
+  <line x1="40" y1="130" x2="80" y2="130" stroke="var(--ink)" stroke-width="4"/><line x1="48" y1="146" x2="72" y2="146" stroke="var(--ink)" stroke-width="4"/>
+  <line x1="40" y1="156" x2="80" y2="156" stroke="var(--ink)" stroke-width="4"/><line x1="48" y1="170" x2="72" y2="170" stroke="var(--ink)" stroke-width="4"/>
+  <text x="92" y="154" font-size="13" fill="var(--muted)" font-family="Inter">knowledge</text>
+  ${all?'<circle cx="590" cy="140" r="40" fill="#f26b1d" opacity=".25"/>':''}
+  <circle cx="590" cy="140" r="22" fill="${all?'#f26b1d':'var(--bg)'}" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M582 130 L582 150 L600 140 Z M600 130 V150" fill="none" stroke="${all?'#fff':'var(--ink)'}" stroke-width="2"/>
+  <text x="575" y="196" text-anchor="end" font-size="13" fill="var(--muted)" font-family="Inter">ethical engineer</text>
+ </svg></div>
+ <div class="vals">${LV.map((l,i)=>`<a class="val" href="#${l.id}" style="text-decoration:none;color:var(--ink)"><b>${i+1}. ${esc(l.value)}</b><small>${prog[l.id]?prog[l.id].glued+'/'+l.dec.length+' glued':'not started'}</small></a>`).join('')}</div>
+ <div class="done ${all?'ok':''}" style="margin-top:20px"><h3>${all?'Light on':n+' of '+LV.length+' switches closed'}</h3>
+ <p>${all?'Math and science gave every piece its shape. Ethics is what made them hold together.':'Open a level with a cracked or missing joint and glue it to close its switch.'}</p>
+ <div class="btns" style="margin-top:12px"><button id="bClear">Reset all progress</button></div></div>
+ </div></section>`;
+ $('#bClear').onclick=()=>card('info','Reset','Clear your progress?','All levels will start over.',[{label:'Reset',cls:'orange',fn:()=>{prog={};save();route()}},{label:'Cancel'}])}
+
+route();
+}
+</script>
+</body>
+</html>
