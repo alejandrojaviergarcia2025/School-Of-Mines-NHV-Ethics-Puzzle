@@ -375,7 +375,7 @@ function level(li){const L=LV[li];
   const dk=L.dec.map(d=>d.cell.join(','));
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=r+','+c,di=dk.indexOf(k);
    if(di<0)pieces.push({r,c,key:k});else{pieces.push({r,c,key:k,dec:di,kind:'good',word:L.dec[di].good[0]});pieces.push({r,c,key:k,dec:di,kind:'crack',word:L.dec[di].crack[0]})}}
-  pieces.sort(()=>Math.random()-.5);
+  pieces.forEach(p=>p.rk=Math.random());pieces.sort((a,b)=>(a.r*COLS+a.c)-(b.r*COLS+b.c)||a.rk-b.rk);
   stage.querySelectorAll('.piece,.trayline').forEach(e=>e.remove());needs.forEach(n=>n.remove());needs=[];$('#done').innerHTML='';
   pieces.forEach(p=>{p.el=document.createElement('div');p.el.className='piece loose';p.cv=document.createElement('canvas');p.el.appendChild(p.cv);
    if(p.word){const ch=document.createElement('div');ch.className='chip';ch.innerHTML=`<span>${esc(p.word)}</span>`;p.el.appendChild(ch);p.chip=ch}
@@ -385,13 +385,16 @@ function level(li){const L=LV[li];
   layout(true)}
  let side=null,CW,trayX0,TK=.6,bx=0;
  function layout(fresh){if(stage.clientWidth<10)return;CW=stage.clientWidth;const sd=CW>=880||(CW>=600&&CW>window.innerHeight*1.4);if(side!==null&&sd!==side)fresh=true;side=sd;
-  const maxByH=Math.max(300,(window.innerHeight-(side?140:170))*COLS/ROWS);W=Math.round(Math.min(side?CW*.62:CW,maxByH));bx=side?0:Math.round((CW-W)/2);board.style.left=bx+'px';H=W*ROWS/COLS;pw=W/COLS;ph=H/ROWS;S=Math.min(pw,ph);m=Math.ceil(S*.3);
+  const maxByH=Math.max(300,(window.innerHeight-(side?140:170))*COLS/ROWS);W=Math.round(Math.min(side?CW*.56:CW,maxByH));bx=side?0:Math.round((CW-W)/2);board.style.left=bx+'px';H=W*ROWS/COLS;pw=W/COLS;ph=H/ROWS;S=Math.min(pw,ph);m=Math.ceil(S*.3);
   board.style.width=W+'px';board.style.height=H+'px';src=drawScene(L.scene,W,H,document.createElement('canvas'));
   const gc=$('#ghost');gc.width=W*DPR;gc.height=H*DPR;gc.getContext('2d').drawImage(src,0,0);
   needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
   const loose=pieces.filter(p=>!p.locked&&!p.asideFlag),all=pieces.filter(p=>!p.locked);
   trayX0=side?W+28:0;const trayW=side?CW-trayX0:CW;
-  TK=side?.58:.62;const tc=Math.max(3,Math.floor(trayW/(pw*TK*1.35))),cw=trayW/tc,chh=ph*TK*1.4;trayTop=side?m+26:H+m+34;
+  trayTop=side?m+26:H+m+34;let tc;
+  if(side){let best=0,bt=3;for(let t=3;t<=8;t++){const r=Math.ceil(all.length/t)||1,k=Math.min(trayW/(t*pw*1.3),(H-trayTop-6)/(r*ph*1.32),.62);if(k>best){best=k;bt=t}}TK=Math.max(.4,best);tc=bt}
+  else{TK=.62;tc=Math.max(3,Math.floor(trayW/(pw*TK*1.35)))}
+  const cw=trayW/tc,chh=ph*TK*(side?1.32:1.4);
   const rowsT=Math.ceil(all.length/tc)||1,trayH=(trayTop-(side?0:H+12))+rowsT*chh;
   const tl=stage.querySelector('.trayline');Object.assign(tl.style,{left:trayX0+'px',width:trayW+'px',top:(side?0:H+12)+'px',height:trayH+'px'});
   if(fresh)all.forEach((p,i)=>{p.k=TK;p.fx=(trayX0+(i%tc)*cw+(cw-pw*TK)/2+(Math.random()-.5)*cw*.12)/W;p.fy=(trayTop+Math.floor(i/tc)*chh)/W});
