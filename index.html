@@ -123,6 +123,8 @@ nav.tabs a[aria-current=page]{background:#fff}
 .need.flash span{animation:flash 1.2s ease 2}@keyframes flash{50%{background:var(--orange);color:#fff;transform:scale(1.12)}}
 .need.q span{font-weight:600;padding:6px 7px;line-height:1.3}
 .qtip{position:absolute;z-index:30;width:260px;transform:translateY(-100%);background:var(--orange);color:#fff;font-size:13px;font-weight:600;line-height:1.35;padding:8px 10px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}.qtip.on{opacity:1}
+.need span{pointer-events:auto;cursor:pointer}.need span small{display:block;font-size:.78em;font-weight:500;color:var(--muted);margin-top:2px;text-decoration:underline dotted}
+.need span:hover{background:var(--orange-soft)}
 .place{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);font-size:15px;line-height:1.55;margin:0 0 6px}.place .pin{flex:none;margin-top:2px}.place b{color:var(--ink)}
 </style>
 </head>
@@ -400,7 +402,7 @@ function level(li){const L=LV[li];
   const maxByH=Math.max(300,(window.innerHeight-(side?140:170))*COLS/ROWS);W=Math.round(Math.min(side?CW*.56:CW,maxByH));bx=side?0:Math.round((CW-W)/2);board.style.left=bx+'px';H=W*ROWS/COLS;pw=W/COLS;ph=H/ROWS;S=Math.min(pw,ph);m=Math.ceil(S*.3);
   board.style.width=W+'px';board.style.height=H+'px';src=drawScene(L.scene,W,H,document.createElement('canvas'));
   const gc=$('#ghost');gc.width=W*DPR;gc.height=H*DPR;gc.getContext('2d').drawImage(src,0,0);
-  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;n.firstChild.innerHTML=esc(L.dec[i].sq);Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
+  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;n.firstChild.innerHTML='needs<br>'+esc(L.dec[i].need)+'<small>'+(matchMedia('(pointer:coarse)').matches?'tap':'click')+' for the question</small>';n.firstChild.onclick=ev=>{ev.stopPropagation();showQ(i)};Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
   const loose=pieces.filter(p=>!p.locked&&!p.asideFlag),all=pieces.filter(p=>!p.locked);
   trayX0=side?W+28:0;const trayW=side?CW-trayX0:CW;
   trayTop=side?m+26:H+m+34;let tc;
@@ -431,6 +433,8 @@ function level(li){const L=LV[li];
   e.preventDefault();hide();p.z=++z;p.el.style.zIndex=p.z;p.el.classList.add('drag');stage.setPointerCapture(e.pointerId);drag={p,dx:(sx-p.x)/k0,dy:(sy-p.y)/k0,id:e.pointerId};p.k=1;p.fx=(sx-drag.dx)/W;p.fy=(sy-drag.dy)/W;place(p)}
  function move(e){if(!drag||e.pointerId!==drag.id)return;const rc=stage.getBoundingClientRect();let x=e.clientX-rc.left-drag.dx,y=e.clientY-rc.top-drag.dy;
   x=Math.max(-pw*.3,Math.min(CW-pw*.7,x));y=Math.max(-ph*.3,Math.min(stage.clientHeight-ph*.7,y));drag.p.fx=x/W;drag.p.fy=y/W;place(drag.p);qtip(drag.p)}
+ function showQ(i){let t=stage.querySelector('.qtip');if(!t){t=document.createElement('div');t.className='qtip';stage.appendChild(t)}
+  const[r,c]=L.dec[i].cell,tx=bx+c*pw,ty=r*ph;t.textContent=L.dec[i].q;t.style.left=Math.max(4,Math.min(CW-264,tx+pw/2-130))+'px';t.style.top=Math.max(0,ty+ph*.25)+'px';t.classList.add('on');clearTimeout(showQ.tm);showQ.tm=setTimeout(()=>t.classList.remove('on'),4500)}
  function qtip(p){let t=stage.querySelector('.qtip');if(!t){t=document.createElement('div');t.className='qtip';stage.appendChild(t)}
   if(p&&p.dec!==undefined&&!occ[p.key]){const tx=bx+p.c*pw,ty=p.r*ph;if(Math.hypot(p.x-tx,p.y-ty)<S*1.3){t.textContent=L.dec[p.dec].q;t.style.left=Math.max(4,Math.min(CW-264,tx+pw/2-130))+'px';t.style.top=Math.max(0,ty-8)+'px';t.classList.add('on');return}}
   t.classList.remove('on')}
@@ -467,7 +471,7 @@ function level(li){const L=LV[li];
  $('#fPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photos[L.scene]=img;layout(false)};img.src=URL.createObjectURL(f)};
  build();let lk='';const relay=()=>{const k=stage.clientWidth+'x'+window.innerHeight;if(k!==lk){const first=!lk;lk=k;if(!first)layout(false)}};relay();const ro=new ResizeObserver(relay);ro.observe(stage);window.addEventListener('resize',relay);
  cleanup=()=>{ro.disconnect();window.removeEventListener('resize',relay)};
- if(!prog[L.id]&&li===0)setTimeout(()=>card('info','How it works','Words mark twin pieces','Each spot on the board asks a question from the reading. Drag a piece near it to see the full question. For each one there are two look-alike pieces. Both fit, but only one glues.',[{label:'Got it',cls:'primary'}]),500)}
+ if(!prog[L.id]&&li===0)setTimeout(()=>card('info','How it works','Words mark twin pieces','Each spot on the board names an idea from the reading. Click or tap it to see the question it asks. For each one there are two look-alike pieces. Both fit, but only one glues.',[{label:'Got it',cls:'primary'}]),500)}
 
 /* ---------- circuit ---------- */
 function circuit(){const closed=LV.map(l=>prog[l.id]&&prog[l.id].glued===l.dec.length),all=closed.every(Boolean),n=closed.filter(Boolean).length;
