@@ -125,6 +125,8 @@ nav.tabs a[aria-current=page]{background:#fff}
 .qtip{position:absolute;z-index:30;width:260px;transform:translateY(-100%);background:var(--orange);color:#fff;font-size:13px;font-weight:600;line-height:1.35;padding:8px 10px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}.qtip.on{opacity:1}
 .need span{pointer-events:auto;cursor:pointer}.need span small{display:block;font-size:.78em;font-weight:500;color:var(--muted);margin-top:2px;text-decoration:underline dotted}
 .need span:hover{background:var(--orange-soft)}
+.need span{position:relative}.need .qi{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;font:700 11px/18px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--navy);animation:qpulse 2.4s ease-in-out infinite}
+@keyframes qpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .place{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);font-size:15px;line-height:1.55;margin:0 0 6px}.place .pin{flex:none;margin-top:2px}.place b{color:var(--ink)}
 </style>
 </head>
@@ -402,7 +404,7 @@ function level(li){const L=LV[li];
   const maxByH=Math.max(300,(window.innerHeight-(side?140:170))*COLS/ROWS);W=Math.round(Math.min(side?CW*.56:CW,maxByH));bx=side?0:Math.round((CW-W)/2);board.style.left=bx+'px';H=W*ROWS/COLS;pw=W/COLS;ph=H/ROWS;S=Math.min(pw,ph);m=Math.ceil(S*.3);
   board.style.width=W+'px';board.style.height=H+'px';src=drawScene(L.scene,W,H,document.createElement('canvas'));
   const gc=$('#ghost');gc.width=W*DPR;gc.height=H*DPR;gc.getContext('2d').drawImage(src,0,0);
-  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;n.firstChild.innerHTML='needs<br>'+esc(L.dec[i].need)+'<small>'+(matchMedia('(pointer:coarse)').matches?'tap':'click')+' for the question</small>';n.firstChild.onclick=ev=>{ev.stopPropagation();showQ(i)};Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
+  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;n.firstChild.innerHTML='needs<br>'+esc(L.dec[i].need)+'<i class="qi" aria-label="Show question">?</i>';n.firstChild.onclick=ev=>{ev.stopPropagation();showQ(i)};Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
   const loose=pieces.filter(p=>!p.locked&&!p.asideFlag),all=pieces.filter(p=>!p.locked);
   trayX0=side?W+28:0;const trayW=side?CW-trayX0:CW;
   trayTop=side?m+26:H+m+34;let tc;
