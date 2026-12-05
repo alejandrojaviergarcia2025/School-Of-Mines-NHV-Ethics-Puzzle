@@ -121,6 +121,8 @@ nav.tabs a[aria-current=page]{background:#fff}
 .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-style:normal;font-weight:700;font-size:12px;flex:none}
 .need .nb{margin-right:4px;vertical-align:middle;min-width:16px;height:16px;font-size:10px}
 .need.flash span{animation:flash 1.2s ease 2}@keyframes flash{50%{background:var(--orange);color:#fff;transform:scale(1.12)}}
+.need.q span{font-weight:600;padding:6px 7px;line-height:1.3}
+.qtip{position:absolute;z-index:30;width:260px;transform:translateY(-100%);background:var(--orange);color:#fff;font-size:13px;font-weight:600;line-height:1.35;padding:8px 10px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}.qtip.on{opacity:1}
 .place{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);font-size:15px;line-height:1.55;margin:0 0 6px}.place .pin{flex:none;margin-top:2px}.place b{color:var(--ink)}
 </style>
 </head>
@@ -374,7 +376,6 @@ function level(li){const L=LV[li];
  <div class="lvhead"><div><div class="eyebrow">Level ${li+1} of ${LV.length} · ${esc(L.place)}</div><h2>${esc(L.theory)}</h2><div class="meta" style="margin-top:6px">Reading: ${esc(L.reading)}</div></div>
  <div class="scenario"><b>Scenario.</b> ${esc(L.scenario)}</div></div>
  <div class="place"><svg class="pin" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1C5 1 1.5 4.6 1.5 9.2 1.5 15 10 23 10 23s8.5-8 8.5-13.8C18.5 4.6 15 1 10 1z" fill="#f26b1d"/><circle cx="10" cy="9" r="3.2" fill="#fff"/></svg><div><b>About this place.</b> ${esc(L.fact)} <br><b>Why here?</b> ${esc(L.why)}</div></div>
- <div class="decs" id="decs"></div>
  <div class="bar"><div class="meters"><span>Placed <b id="mPlaced">0/15</b></span><span class="glue">Glued <b id="mGlue" class="glue">0/5</b></span><span>Cracks <b id="mCrack">0</b></span></div>
  <div class="btns"><button id="bGhost" aria-pressed="false">Show picture</button><label class="btn" style="position:relative">Use my photo<input type="file" accept="image/*" id="fPhoto"></label><button id="bReset">Restart</button></div></div>
  <div class="stage" id="stage"><div class="board" id="board"><canvas id="ghost"></canvas></div></div>
@@ -391,7 +392,7 @@ function level(li){const L=LV[li];
   pieces.forEach(p=>{p.el=document.createElement('div');p.el.className='piece loose';p.cv=document.createElement('canvas');p.el.appendChild(p.cv);
    if(p.word){const ch=document.createElement('div');ch.className='chip';ch.innerHTML=`<span>${esc(p.word)}</span>`;p.el.appendChild(ch);p.chip=ch}
    stage.appendChild(p.el)});
-  L.dec.forEach(d=>{const n=document.createElement('div');n.className='need';n.innerHTML=`<span><i class="nb">${L.dec.indexOf(d)+1}</i>needs<br>${esc(d.need)}</span>`;stage.appendChild(n);needs.push(n)});decList();
+  L.dec.forEach(d=>{const n=document.createElement('div');n.className='need';n.innerHTML='<span></span>';stage.appendChild(n);needs.push(n)});decList();
   const tl=document.createElement('div');tl.className='trayline';tl.textContent='Drag pieces from the tray onto the board';stage.appendChild(tl);
   layout(true)}
  let side=null,CW,trayX0,TK=.6,bx=0;
@@ -399,7 +400,7 @@ function level(li){const L=LV[li];
   const maxByH=Math.max(300,(window.innerHeight-(side?140:170))*COLS/ROWS);W=Math.round(Math.min(side?CW*.56:CW,maxByH));bx=side?0:Math.round((CW-W)/2);board.style.left=bx+'px';H=W*ROWS/COLS;pw=W/COLS;ph=H/ROWS;S=Math.min(pw,ph);m=Math.ceil(S*.3);
   board.style.width=W+'px';board.style.height=H+'px';src=drawScene(L.scene,W,H,document.createElement('canvas'));
   const gc=$('#ghost');gc.width=W*DPR;gc.height=H*DPR;gc.getContext('2d').drawImage(src,0,0);
-  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell;Object.assign(n.style,{fontSize:Math.max(9,Math.min(12,pw*.11))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
+  needs.forEach((n,i)=>{const[r,c]=L.dec[i].cell,big=pw>=120;n.classList.toggle('q',big);n.firstChild.innerHTML=big?esc(L.dec[i].q):'needs<br>'+esc(L.dec[i].need);Object.assign(n.style,{fontSize:(big?Math.max(10.5,Math.min(13,pw*.085)):Math.max(9,Math.min(12,pw*.11)))+'px',left:bx+c*pw+'px',top:r*ph+'px',width:pw+'px',height:ph+'px',display:occ[r+','+c]?'none':'grid'})});
   const loose=pieces.filter(p=>!p.locked&&!p.asideFlag),all=pieces.filter(p=>!p.locked);
   trayX0=side?W+28:0;const trayW=side?CW-trayX0:CW;
   trayTop=side?m+26:H+m+34;let tc;
@@ -429,8 +430,11 @@ function level(li){const L=LV[li];
   const p=cand.find(p=>{const k=p.k||1;return hitCtx.isPointInPath(p.path,(sx-(p.x-m*k))/k,(sy-(p.y-m*k))/k)});if(!p)return;const k0=p.k||1;
   e.preventDefault();hide();p.z=++z;p.el.style.zIndex=p.z;p.el.classList.add('drag');stage.setPointerCapture(e.pointerId);drag={p,dx:(sx-p.x)/k0,dy:(sy-p.y)/k0,id:e.pointerId};p.k=1;p.fx=(sx-drag.dx)/W;p.fy=(sy-drag.dy)/W;place(p)}
  function move(e){if(!drag||e.pointerId!==drag.id)return;const rc=stage.getBoundingClientRect();let x=e.clientX-rc.left-drag.dx,y=e.clientY-rc.top-drag.dy;
-  x=Math.max(-pw*.3,Math.min(CW-pw*.7,x));y=Math.max(-ph*.3,Math.min(stage.clientHeight-ph*.7,y));drag.p.fx=x/W;drag.p.fy=y/W;place(drag.p)}
- function up(e){if(!drag||e.pointerId!==drag.id)return;const p=drag.p;drag=null;p.el.classList.remove('drag');
+  x=Math.max(-pw*.3,Math.min(CW-pw*.7,x));y=Math.max(-ph*.3,Math.min(stage.clientHeight-ph*.7,y));drag.p.fx=x/W;drag.p.fy=y/W;place(drag.p);qtip(drag.p)}
+ function qtip(p){let t=stage.querySelector('.qtip');if(!t){t=document.createElement('div');t.className='qtip';stage.appendChild(t)}
+  if(p&&p.dec!==undefined&&!occ[p.key]){const tx=bx+p.c*pw,ty=p.r*ph;if(Math.hypot(p.x-tx,p.y-ty)<S*1.3){t.textContent=L.dec[p.dec].q;t.style.left=Math.max(4,Math.min(CW-264,tx+pw/2-130))+'px';t.style.top=Math.max(0,ty-8)+'px';t.classList.add('on');return}}
+  t.classList.remove('on')}
+ function up(e){if(!drag||e.pointerId!==drag.id)return;const p=drag.p;drag=null;qtip(null);p.el.classList.remove('drag');
   const tx=bx+p.c*pw,ty=p.r*ph;if(Math.hypot(p.x-tx,p.y-ty)<S*.32){const o=occ[p.key];
    if(!o)return lock(p);else if(p.dec!==undefined&&o.dec===p.dec&&o.state==='crack'&&p.kind==='good'){unlock(o);return lock(p)}}
   if(side?p.x>W-pw*.2:p.y>H-ph*.2){p.k=TK;place(p)}}
@@ -463,7 +467,7 @@ function level(li){const L=LV[li];
  $('#fPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photos[L.scene]=img;layout(false)};img.src=URL.createObjectURL(f)};
  build();let lk='';const relay=()=>{const k=stage.clientWidth+'x'+window.innerHeight;if(k!==lk){const first=!lk;lk=k;if(!first)layout(false)}};relay();const ro=new ResizeObserver(relay);ro.observe(stage);window.addEventListener('resize',relay);
  cleanup=()=>{ro.disconnect();window.removeEventListener('resize',relay)};
- if(!prog[L.id]&&li===0)setTimeout(()=>card('info','How it works','Words mark twin pieces','Each numbered spot on the board matches one of the five decisions above and names an idea from the reading. For each one there are two look-alike pieces. Both fit, but only one glues.',[{label:'Got it',cls:'primary'}]),500)}
+ if(!prog[L.id]&&li===0)setTimeout(()=>card('info','How it works','Words mark twin pieces','Each spot on the board asks a question from the reading. For each one there are two look-alike pieces. Both fit, but only one glues.',[{label:'Got it',cls:'primary'}]),500)}
 
 /* ---------- circuit ---------- */
 function circuit(){const closed=LV.map(l=>prog[l.id]&&prog[l.id].glued===l.dec.length),all=closed.every(Boolean),n=closed.filter(Boolean).length;
